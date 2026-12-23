@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3 – 23 dicembre 2026
+
+- Nuova icona: una cassa che suona, con la banconota che esce
+- Dati, chiave di salvataggio e backup invariati
+
 ## 2.2 – 23 dicembre 2026
 
 - Nuovo nome: Cashyng
