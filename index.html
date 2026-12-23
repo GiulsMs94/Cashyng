@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Cashyng">
 <meta name="theme-color" content="#04060e">
 <meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json?v=23">
+<link rel="apple-touch-icon" href="icon-180.png?v=23">
 <title>Cashyng</title>
 <style>
 /* Stile ispirato a Cashew: fondo notte, schede blu scuro, accento pervinca,
@@ -732,7 +732,7 @@ syncRic();
 setView('h');
 function status(){let b='';try{b=localStorage.getItem('mieiConti.backup')||''}catch(e){}
   const days=b?Math.floor((new Date(today())-new Date(b))/864e5):null,el=$('#status');
-  el.textContent='Versione 2.2 · Dati salvati solo su questo telefono · '+(b?'ultimo backup '+new Date(b+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'}):'nessun backup ancora');
+  el.textContent='Versione 2.3 · Dati salvati solo su questo telefono · '+(b?'ultimo backup '+new Date(b+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'}):'nessun backup ancora');
   el.style.color=(days===null&&movs.size)||days>30?'var(--rose)':''}
 status();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
