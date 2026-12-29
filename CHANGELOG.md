@@ -1,28 +1,73 @@
 # Changelog
 
-## 2.3 – 23 dicembre 2026
+**English** · [Italiano](CHANGELOG.it.md)
 
-- Nuova icona: una cassa che suona, con la banconota che esce
-- Dati, chiave di salvataggio e backup invariati
+## 3.0 – 29 December 2026
 
-## 2.2 – 23 dicembre 2026
+### Added
 
-- Nuovo nome: Cashyng
-- Conti e categorie di partenza semplificati
-- Testi delle impostazioni più chiari
-- Le schede di cashback e interessi si nascondono se il conto collegato non c'è più
-- L'app funziona senza connessione anche se il sito è stato temporaneamente irraggiungibile
-- Dati, chiave di salvataggio e backup invariati
+- App in English and Italian, with a language choice in More. Accounts, categories and notes stay as you wrote them
+- One-tap confirmation for transactions to confirm, and a type filter in Activity
+- Tapping a category on Home opens all its transactions
+- Privacy and Credits sections in the app, MIT licence and third-party notices
+- Button to delete all data, with confirmation
+- Welcome message for first-time users
+- Rule that blocks every request to other sites
+- Automatic checks on languages, licences, version and privacy
 
-## 2.1 – 23 dicembre 2026
+### Changed
 
-- Aggiunto il README
-- Numero di versione in fondo all'app
+- Drawn icons instead of emoji, and colours taken from the app icon
+- Larger, simpler app icon, with the same ringing cash register
+- On Home the budget comes before the accounts, and the stamp duty warning opens with a tap
+- Settings are saved at once, one at a time, and can be undone
+- Importing a backup can be undone too
+- New users no longer start with interest and cashback rates already set
 
-## 2.0 – 22 dicembre 2026
+### Fixed
 
-- Nuovo aspetto, con barra in basso: Home, Movimenti, Grafici, Piani, Altro
-- Conti in schede, budget del mese e spesa possibile al giorno
-- Icone e colori per categoria
-- Inserimento dei movimenti con griglia di categorie
-- Impostazioni divise in sezioni
+- A recurring transaction moved to another month is no longer overwritten
+- Editing a transaction whose category had been removed no longer gives it a different one
+- If the saved data cannot be read, the app keeps a copy instead of overwriting it
+- The stamp duty warning no longer suggests moving more money than the account holds
+- Backups from old versions are adapted at once, without reopening the app
+- An app left open refreshes when the day changes
+- Better VoiceOver reading, keyboard use and contrast
+
+Storage key and backup format unchanged.
+
+## 2.3 – 23 December 2026
+
+### Changed
+
+- New icon: a ringing cash register with a banknote coming out
+
+## 2.2 – 23 December 2026
+
+### Changed
+
+- New name: Cashyng
+- Simpler starting accounts and categories, clearer settings
+- Cashback and interest cards are hidden if their account no longer exists
+
+### Fixed
+
+- The app works offline even if the site was temporarily unreachable
+
+## 2.1 – 23 December 2026
+
+### Added
+
+- README, and version number at the bottom of the app
+
+## 2.0 – 22 December 2026
+
+### Added
+
+- Bottom bar: Home, Activity, Charts, Plans, More
+- Month budget and daily amount left to spend
+- Category grid when adding a transaction
+
+### Changed
+
+- New look, accounts in cards, settings split into sections

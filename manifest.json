@@ -1,23 +1,16 @@
 {
  "name": "Cashyng",
  "short_name": "Cashyng",
+ "description": "Spese ed entrate, solo sul tuo telefono. Expenses and income, only on your phone.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#1a0f1f",
- "theme_color": "#1a0f1f",
+ "background_color": "#0b0d22",
+ "theme_color": "#0b0d22",
  "lang": "it",
  "icons": [
-  {
-   "src": "icon-180.png?v=23",
-   "sizes": "180x180",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png?v=23",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
+  { "src": "icon-180.png?v=30", "sizes": "180x180", "type": "image/png" },
+  { "src": "icon-512.png?v=30", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png?v=30", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
  ]
 }

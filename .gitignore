@@ -1,0 +1,4 @@
+# I backup contengono tutti i movimenti: mai nel repository. / Backups contain every transaction: never in the repository.
+*.json
+!manifest.json
+*.csv
