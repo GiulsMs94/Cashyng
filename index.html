@@ -46,25 +46,19 @@ h3{font:700 17px/1.3 var(--f);margin:0 0 8px}
 .scrollx::-webkit-scrollbar{display:none}
 
 /* mesi */
-.months{gap:2px;margin-bottom:16px}
-.months button{flex:none;border:0;background:none;color:var(--mute);min-height:44px;padding:0 14px;border-bottom:3px solid transparent;text-transform:capitalize}
-.months button.on{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.months{gap:6px;margin-bottom:16px}
+.months button{flex:none;border:0;background:none;color:var(--mute);min-height:44px;padding:0 15px;border-radius:14px;text-transform:capitalize}
+.months button.on{background:var(--acc2);color:var(--ink);font-weight:700}
 
 /* budget del mese: la scheda lilla come il fondo dell'icona */
 .bud{background:linear-gradient(170deg,#c9ccff,#989ef5);color:var(--on);border-radius:26px;padding:18px 18px 16px}
 .bud h2{margin:0;font-size:16px;font-weight:600}
 .bud .big{font:700 clamp(34px,11vw,44px)/1.15 var(--f);letter-spacing:-.02em;white-space:nowrap}
-.bud .cap{font-size:15px;margin:0 0 30px}
-.mline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
-.track{position:relative}
-.meter{height:24px;background:#14173a2e;border-radius:9px;overflow:hidden;position:relative}
-.meter i{display:block;height:100%;background:#23285e;border-radius:9px;transition:width .5s}
-.meter em{position:absolute;top:0;font:700 13px/24px var(--f);text-align:center;color:var(--on)}
-.meter em.in{color:#fff}
-.meter.over i{background:#a3163a}
-.nowm{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--on)}
-.nowm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--on);color:#fff;font:600 11px/1 var(--f);padding:4px 6px;border-radius:6px}
-.bnote{text-wrap:balance;margin:14px 0 0;font-size:15px;font-weight:600}
+.bud .cap{font-size:15px;margin:14px 0 0;text-wrap:balance}
+/* dieci tasti della cassa: ognuno vale un decimo del tetto, quelli accesi sono ancora da spendere */
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 0}
+.keys i{height:30px;border-radius:9px;background:linear-gradient(90deg,#23285e var(--p),#14173a2b 0)}
+.bud.over .keys i{background:#a3163a}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .two>div{background:var(--card);border-radius:18px;padding:12px 14px;font-size:14px;color:var(--mute);display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
 .two svg{grid-row:1/3;font-size:26px;color:var(--rose)}.two .e svg{color:var(--mint)}
@@ -83,11 +77,9 @@ h3{font:700 17px/1.3 var(--f);margin:0 0 8px}
 /* icone categoria, torta, righe */
 .ci{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font:700 21px/1 var(--f)}
 .ci svg{font-size:26px}
-.donut{display:block;width:min(100%,290px);margin:2px auto 10px}
+.mix{display:flex;gap:3px;height:22px;margin:2px 0 10px}
+.mix i{border-radius:6px;min-width:4px}
 .cat{display:flex;align-items:center;gap:13px;padding:8px 0;width:100%;border:0;background:none;text-align:left}
-.ring{flex:none;width:48px;height:48px;border-radius:50%;padding:4px}
-.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);font:700 19px/1 var(--f)}
-.ring svg{font-size:23px}
 .cat .n{flex:1}.cat .n b,.cat .n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cat .n b{font-weight:600}.cat small{font-size:13px;color:var(--mute)}
 .cat .v{text-align:right;white-space:nowrap}.cat .v b{font-weight:700}.cat .v small{display:block}
@@ -301,11 +293,9 @@ label.f{display:block;font-size:13px;color:var(--mute)}
   <div id="vH">
     <section class="hello" id="hello" hidden></section>
     <section class="bud">
-      <h2 id="slab"></h2><div class="big" id="spent"></div><p class="cap" id="cap"></p>
-      <div id="bbody">
-        <div class="mline"><span id="d0"></span><div class="track"><div class="meter" id="meter"><i id="mfill" style="width:0"></i><em id="mpc"></em></div><div class="nowm" id="nowm" hidden><span data-en="Today">Oggi</span></div></div><span id="d1"></span></div>
-        <p class="bnote" id="left"></p>
-      </div>
+      <h2 id="slab"></h2><div class="big" id="spent"></div>
+      <div class="keys" id="keys" aria-hidden="true"></div>
+      <p class="cap" id="cap"></p>
     </section>
     <div class="two"><div><svg class="i" aria-hidden="true" viewBox="0 0 256 256"><use href="#i-tray-arrow-up"/></svg><span data-en="Expenses">Uscite</span><b id="usc"></b></div><div class="e"><svg class="i" aria-hidden="true" viewBox="0 0 256 256"><use href="#i-tray-arrow-down"/></svg><span data-en="Income">Entrate</span><b id="ent"></b></div></div>
     <section class="conf" id="conf" hidden></section>
@@ -500,7 +490,7 @@ SOFTWARE.</pre></details>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo" data-en="Undo">Annulla</button></div>
 <script>
 {
-const VER='3.0';
+const VER='3.1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0'),r2=n=>Math.round(n*100)/100;
@@ -522,6 +512,7 @@ function applyLang(){document.documentElement.lang=LANG;
 // ---- numeri e date
 const NB='\u00a0';
 const eur=n=>{const v=Math.round((+n||0)*100)/100,neg=v<0?'-':'',[i,d]=Math.abs(v).toFixed(2).split('.'),g=i.replace(/\B(?=(\d{3})+(?!\d))/g,T('.',','));return T(neg+g+','+d+NB+'€',neg+'€'+g+'.'+d)};
+const plus=n=>(n<0?'':'+')+eur(n);
 const dec=n=>String(n??'').replace('.',T(',','.'));
 // Legge un numero scritto a mano. Con entrambi i segni, l'ultimo è il decimale; "1.500" è millecinquecento in italiano, "1,500" in inglese.
 const num=(v,l=LANG)=>{if(typeof v==='number')return v;let s=String(v??'').replace(/[€\s]/g,'').replace('−','-');
@@ -622,11 +613,6 @@ const look=k=>{const s=String(k||'').toLowerCase().trim(),h=IC.find(x=>x[0].test
 const GIRO={n:'arrows-left-right',c:'#b0b4e8'};
 const glyph=l=>l.n?svg(l.n):esc(l.t);
 const ico=l=>'<span class="ci" aria-hidden="true" style="background:'+l.c+'2b;color:'+l.c+'">'+glyph(l)+'</span>';
-function donut(cs,tot){const Rr=76,C=2*Math.PI*Rr;let a=0,g='',ic='';
-  cs.forEach(([k,v])=>{const f=v/tot,l=look(k);g+='<circle cx="130" cy="130" r="'+Rr+'" fill="none" stroke="'+l.c+'" stroke-width="42" stroke-dasharray="'+Math.max(.5,f*C-(cs.length>1?2.5:0))+' '+C+'" transform="rotate('+(a*360-90)+' 130 130)"><title>'+esc(k+': '+eur(v))+'</title></circle>';
-    if(f>=.055){const t=(a+f/2)*2*Math.PI-Math.PI/2,x=130+101*Math.cos(t),y=130+101*Math.sin(t);ic+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="#161938" stroke="'+l.c+'" stroke-width="2.5"/>'+(l.n?'<svg x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" viewBox="0 0 256 256" fill="'+l.c+'" color="'+l.c+'"><use href="#i-'+l.n+'"/></svg>':'<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+l.c+'">'+esc(l.t)+'</text>')}a+=f});
-  return'<svg class="donut" viewBox="0 0 260 260" aria-hidden="true">'+g+ic+'</svg>'}
-
 // ---- una riga di movimento
 function mvBtn(m,showDate){const kind=m.tipo==='g'?T('Giroconto','Transfer'):(m.categoria||T('Senza categoria','No category')),title=m.nota||kind;
   const gl=isAcc(m)?((cfg.obiettivi||[]).find(g=>g.id===m.goal)||{}).nome:'';
@@ -641,15 +627,11 @@ function render(){
   renderMonths(all);
   $('#hello').hidden=!!all.length;if(!all.length)$('#hello').innerHTML='<h3>'+T('Ciao, questa è Cashyng','Welcome to Cashyng')+'</h3><p>'+T('Tocca + per segnare la prima spesa o entrata. Se hai già un backup, importalo da Altro.','Tap + to add your first expense or income. If you already have a backup, import it from More.')+'</p><p>'+T('Tutto resta su questo dispositivo. Per usarla come un\'app, in Safari tocca Condividi e poi Aggiungi alla schermata Home.','Everything stays on this device. To use it like an app, in Safari tap Share, then Add to Home Screen.')+'</p>';
   // budget
-  const dim=new Date(+cur.slice(0,4),+cur.slice(5),0).getDate(),sp=sum(inM.filter(isSpesa)),en=sum(inM.filter(m=>m.tipo==='e')),t=+cfg.tetto||0,mon=mshort(cur),dd=+today().slice(8);
-  $('#slab').textContent='Budget '+T('di ','for ')+(isCur?mname(cur):mlabel(cur));
-  $('#spent').textContent=eur(!t?sp:Math.abs(t-sp));
-  $('#cap').textContent=!t?T('spesi, senza un tetto','spent, with no limit'):sp>t?T('oltre il tetto di ','over the limit of ')+eur(t):T('rimasti su ','left of ')+eur(t);$('#bbody').hidden=!t;
-  const pc=t?sp/t*100:0;
-  $('#meter').classList.toggle('over',!!t&&sp>t);$('#mfill').style.width=Math.min(100,pc)+'%';$('#mpc').textContent=Math.round(pc)+'%';$('#mpc').classList.toggle('in',pc>=18);$('#mpc').style.cssText=pc>=18?'left:0;width:'+Math.min(100,pc)+'%':'left:calc('+pc+'% + 8px);width:auto';
-  $('#d0').textContent='1 '+mon;$('#d1').textContent=dim+' '+mon;$('#nowm').hidden=!isCur;$('#nowm').style.left=Math.min(97,Math.max(3,(dd-.5)/dim*100))+'%';
-  const nd=dim-dd+1,al=Math.floor((t-sp)/nd*100)/100;
-  $('#left').textContent=!t?'':sp>t?T('Tetto superato','Limit exceeded'):isCur?T('Puoi spendere ancora '+eur(al)+' al giorno per '+nd+(nd>1?' giorni':' giorno'),'You can still spend '+eur(al)+' a day for '+nd+(nd>1?' days':' day')):T('Speso ','Spent ')+eur(sp);
+  const sp=sum(inM.filter(isSpesa)),en=sum(inM.filter(m=>m.tipo==='e')),t=+cfg.tetto||0,over=!!t&&sp>t,fut=inM.some(m=>isSpesa(m)&&m.data>today()),mese=isCur?mname(cur):mlabel(cur);
+  $('#slab').textContent=!t?T('Hai speso a ','Spent in ')+mese:over?T('Oltre il tetto di ','Over the limit for ')+mese:cur<now?T('Non spesi a ','Left unspent in ')+mese:T('Puoi ancora spendere a ','You can still spend in ')+mese;
+  $('#spent').textContent=eur(!t?sp:Math.abs(t-sp));$('.bud').classList.toggle('over',over);
+  $('#keys').hidden=!t;$('#keys').innerHTML=t?Array.from({length:10},(_,i)=>'<i style="--p:'+Math.round(Math.max(0,Math.min(1,(t-sp)/t*10-i))*100)+'%"></i>').join(''):'';
+  $('#cap').textContent=!t?T('Nessun tetto impostato. Puoi sceglierlo in Altro.','No limit set. You can choose one in More.'):T('Spesi ','Spent ')+eur(sp)+T(' su ',' of ')+eur(t)+(fut?T(', comprese le spese già in programma.',', including expenses already scheduled.'):'.');
   $('#usc').textContent=eur(sp);$('#ent').textContent=eur(en);
   // conti
   const end=cur+'-31',bal={},bt={},accr={};cfg.conti.forEach(c=>{bal[c.id]=s0(c,end);bt[c.id]=s0(c,today());accr[c.id]=accrued(c,cur)});
@@ -676,8 +658,8 @@ function render(){
   // categorie
   const bc={};inM.filter(isSpesa).forEach(m=>{const k=m.categoria||T('Altro','Other');bc[k]=(bc[k]||0)+m.importo});
   const cs=Object.entries(bc).sort((a,b)=>b[1]-a[1]),sgl=cfg.soglie||{};
-  $('#cats').innerHTML=cs.length?donut(cs,sp||1)+cs.map(([k,v])=>{const l=look(k),p=v/(sp||1)*100,g=sgl[k];
-    return'<button type="button" class="cat'+(g&&v>g?' ov':'')+'" data-cq="'+esc(k)+'"><span class="ring" aria-hidden="true" style="background:conic-gradient('+l.c+' '+p+'%,'+l.c+'33 0)"><span style="color:'+l.c+'">'+glyph(l)+'</span></span><span class="n"><b>'+esc(k)+'</b><small>'+Math.round(p)+T('% delle uscite','% of expenses')+'</small>'+(g?'<span class="sb"><i style="width:'+Math.min(100,v/g*100)+'%;background:'+(v>g?'var(--rose)':l.c)+'"></i></span>':'')+'</span><span class="v"><b>'+esc(eur(v))+'</b>'+(g?'<small>'+T('su ','of ')+esc(eur(g))+'</small>':'')+'</span></button>'}).join(''):'<div class="empty">'+T('Ancora nessuna uscita.','No expenses yet.')+'</div>';
+  $('#cats').innerHTML=cs.length?'<div class="mix" aria-hidden="true">'+cs.map(([k,v])=>'<i style="flex:'+v+';background:'+look(k).c+'"></i>').join('')+'</div>'+cs.map(([k,v])=>{const l=look(k),p=v/(sp||1)*100,g=sgl[k];
+    return'<button type="button" class="cat'+(g&&v>g?' ov':'')+'" data-cq="'+esc(k)+'">'+ico(l)+'<span class="n"><b>'+esc(k)+'</b><small>'+Math.round(p)+T('% delle uscite','% of expenses')+'</small>'+(g?'<span class="sb"><i style="width:'+Math.min(100,v/g*100)+'%;background:'+(v>g?'var(--rose)':l.c)+'"></i></span>':'')+'</span><span class="v"><b>'+esc(eur(v))+'</b>'+(g?'<small>'+T('su ','of ')+esc(eur(g))+'</small>':'')+'</span></button>'}).join(''):'<div class="empty">'+T('Ancora nessuna uscita.','No expenses yet.')+'</div>';
   renderBB();renderSP();renderYL();renderR();renderGz();
   $('#yttl').hidden=$('#bb').hidden&&$('#sp').hidden&&!$('#yl').innerHTML;
 }
@@ -708,8 +690,8 @@ const yhead=(n)=>'<h3>'+esc(n)+' · '+esc(mlabel(cur))+'</h3>';
 function renderBB(){const b=bcfg();$('#bb').hidden=!cfg.conti.some(c=>c.id===b.conto)||!(b.cb>0||b.int>0);if($('#bb').hidden)return;
   const e=cashEst(cur),n=accName(e.a),rc=regOf('cb',cur),ri0=regOf('int',cur),man=ri0?null:manInt(e.a,e.pay),ri=ri0||man;
   $('#bb').innerHTML=yhead(n)+
-   '<div class="r"><span>'+T('Cashback previsto ','Expected cashback ')+esc(dec(b.cb))+'%<small>'+T('su '+esc(eur(e.elig))+' di acquisti idonei','on '+esc(eur(e.elig))+' of eligible purchases')+esc(regTxt(rc,e.cb))+'</small></span><b>+'+esc(eur(e.cb))+'</b></div>'+
-   '<div class="r"><span>'+T('Interessi netti previsti','Expected net interest')+'<small>'+esc(rateTxt(b.int,e.avg,b.tax)+T(' · accredito il ',' · paid on ')+dm(e.pay)+regTxt(ri,e.int))+'</small></span><b>+'+esc(eur(e.int))+'</b></div>'+
+   '<div class="r"><span>'+T('Cashback previsto ','Expected cashback ')+esc(dec(b.cb))+'%<small>'+T('su '+esc(eur(e.elig))+' di acquisti idonei','on '+esc(eur(e.elig))+' of eligible purchases')+esc(regTxt(rc,e.cb))+'</small></span><b>'+esc(plus(e.cb))+'</b></div>'+
+   '<div class="r"><span>'+T('Interessi netti previsti','Expected net interest')+'<small>'+esc(rateTxt(b.int,e.avg,b.tax)+T(' · accredito il ',' · paid on ')+dm(e.pay)+regTxt(ri,e.int))+'</small></span><b>'+esc(plus(e.int))+'</b></div>'+
    '<div class="acts"><button type="button" class="btn sec2" id="bbreg">'+(rc||ri?T('Aggiorna le entrate registrate','Update recorded income'):T('Registra come entrate del mese','Record as this month\'s income'))+'</button></div>'+
    '<p class="note">'+T('Il cashback va a fine mese; gli interessi il 3 del mese dopo. Se li hai già inseriti a mano quel giorno, l\'app li riconosce e non li duplica. La giacenza media conta anche i movimenti già segnati per i prossimi giorni. Esclusi dal cashback: ','Cashback is dated at month end, interest on the 3rd of the next month. If you already entered it by hand on that day, the app recognises it and does not duplicate it. The average balance includes transactions already entered for the coming days. No cashback on: ')+esc(b.excl.join(', ')||T('nessuna categoria','no categories'))+'.</p>';
   $('#bbreg').onclick=()=>{const t=Date.now();
@@ -720,14 +702,14 @@ function promoNote(c,ym){if(!c.fino)return'';return ym+'-01'<c.fino?'<p class="n
 function renderYL(){const ex=[bcfg().conto,scfg().conto];
   $('#yl').innerHTML=cfg.conti.filter(c=>+c.int>0&&!ex.includes(c.id)&&!(c.dal&&cur<c.dal.slice(0,7))).map(c=>{const g=yEst(c,cur),net=g.net,pay=g.pay;
     const own=movs.get('int-'+c.id+'-'+cur),man=own?null:manInt(c.id,pay),nd=c.dal&&c.dal.slice(0,7)===cur?g.days-+c.dal.slice(8)+1:0;
-    return'<section class="bb">'+yhead(c.nome)+'<div class="r"><span>'+T('Interessi netti previsti','Expected net interest')+'<small>'+esc((nd?nd+T(' giorni di maturazione · ',' days of interest · '):'')+rateTxt(c.int,g.avg,c.tax??26)+T(' · accredito il ',' · paid on ')+dm(pay)+regTxt(own||man,net))+'</small></span><b>+'+esc(eur(net))+'</b></div>'+
+    return'<section class="bb">'+yhead(c.nome)+'<div class="r"><span>'+T('Interessi netti previsti','Expected net interest')+'<small>'+esc((nd?nd+T(' giorni di maturazione · ',' days of interest · '):'')+rateTxt(c.int,g.avg,c.tax??26)+T(' · accredito il ',' · paid on ')+dm(pay)+regTxt(own||man,net))+'</small></span><b>'+esc(plus(net))+'</b></div>'+
       '<div class="acts"><button type="button" class="btn sec2" data-yr="'+esc(c.id)+'" data-net="'+net+'" data-pay="'+pay+'"'+(man?' disabled':'')+'>'+(own?T('Aggiorna gli interessi registrati','Update recorded interest'):man?T('Già inseriti a mano','Already entered by hand'):T('Registra come entrata','Record as income'))+'</button></div>'+promoNote(c,cur)+'</section>'}).join('')}
 $('#yl').onclick=e=>{const b=e.target.closest('[data-yr]');if(!b)return;const c=cfg.conti.find(x=>x.id===b.dataset.yr),net=+b.dataset.net,pay=b.dataset.pay;
   if(net>0)putMov({id:'int-'+c.id+'-'+cur,tipo:'e',importo:net,conto:c.id,categoria:sysName('int'),data:pay,nota:T('Interessi netti ','Net interest ')+mlabel(cur)+est(),prev:true,ts:Date.now()});
   toast(T('Registrati il '+dm(pay)+' su ','Recorded for '+dm(pay)+' on ')+c.nome)};
 function renderSP(){const b=scfg();$('#sp').hidden=!cfg.conti.some(c=>c.id===b.conto)||!(b.int>0);if($('#sp').hidden)return;const a=b.conto,n=accName(a),g=avgBal(a,cur),net=r2(r2(g.avg*b.int/100*g.days/365)*(1-b.tax/100)),reg=regSal(cur);
   $('#sp').innerHTML=yhead(n)+
-   '<div class="r"><span>'+T('Rendimento netto previsto a fine mese','Expected net return at month end')+'<small>'+esc(rateTxt(b.int,g.avg,b.tax)+regTxt(reg,net))+'</small></span><b>+'+esc(eur(net))+'</b></div>'+
+   '<div class="r"><span>'+T('Rendimento netto previsto a fine mese','Expected net return at month end')+'<small>'+esc(rateTxt(b.int,g.avg,b.tax)+regTxt(reg,net))+'</small></span><b>'+esc(plus(net))+'</b></div>'+
    '<div class="acts"><button type="button" class="btn sec2" id="spreg">'+(reg?T('Aggiorna il rendimento registrato','Update recorded return'):T('Registra come entrata del mese','Record as this month\'s income'))+'</button></div>'+
    '<p class="note">'+esc(n)+T(' non eroga gli interessi: il salvadanaio cresce un po\' ogni giorno e le tasse si pagano solo quando ritiri. Qui li registri una volta al mese, a fine mese.',' does not pay interest out: the pot grows a little every day and tax is due only when you withdraw. Here you record it once a month, at month end.')+'</p>';
   $('#spreg').onclick=()=>{const old=regOf('salm',cur),sal=regOf('sal',cur);if(old)delMov(old.id);

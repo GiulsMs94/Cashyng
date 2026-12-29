@@ -2,6 +2,20 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 3.1 – 29 December 2026
+
+### Changed
+
+- The budget box shows the total you can still spend this month, with ten keys like those of a cash register. The daily amount is gone
+- Expenses by category use a single bar instead of the pie, and months are buttons
+- More distance from the look of Cashew
+
+### Fixed
+
+- Expected interest below zero no longer shows two signs
+
+Data, storage key and backup format unchanged.
+
 ## 3.0 – 29 December 2026
 
 ### Added

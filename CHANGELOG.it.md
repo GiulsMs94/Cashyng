@@ -2,6 +2,20 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 3.1 – 29 dicembre 2026
+
+### Modificato
+
+- Il riquadro del budget mostra il totale che puoi ancora spendere nel mese, con dieci tasti come quelli di una cassa. Tolta la cifra al giorno
+- Uscite per categoria con una barra unica al posto della torta, e mesi a pulsante
+- Più distanza dall'aspetto di Cashew
+
+### Corretto
+
+- Gli interessi previsti sotto zero non mostrano più due segni
+
+Dati, chiave di salvataggio e backup invariati.
+
 ## 3.0 – 29 dicembre 2026
 
 ### Aggiunto
