@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 3.2 – 31 dicembre 2026
+
+### Corretto
+
+- Da una categoria in Home si aprono solo le sue uscite del mese scelto, non più quelle di tutti i mesi. Cambiando mese il filtro resta, e si toglie toccando il nome della categoria
+
+Dati, chiave di salvataggio e backup invariati.
+
 ## 3.1 – 29 dicembre 2026
 
 ### Modificato

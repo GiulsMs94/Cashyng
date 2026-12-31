@@ -2,6 +2,14 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 3.2 – 31 December 2026
+
+### Fixed
+
+- Tapping a category on Home opens only its expenses for the chosen month, no longer those of every month. The filter stays when you change month, and tapping the category name removes it
+
+Data, storage key and backups unchanged.
+
 ## 3.1 – 29 December 2026
 
 ### Changed

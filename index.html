@@ -490,7 +490,7 @@ SOFTWARE.</pre></details>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo" data-en="Undo">Annulla</button></div>
 <script>
 {
-const VER='3.1';
+const VER='3.2';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0'),r2=n=>Math.round(n*100)/100;
@@ -558,7 +558,7 @@ const regSal=ym=>regOf('sal',ym)||regOf('salm',ym);
 const s0=(c,d)=>c&&(!c.dal||d>=c.dal)?(+c.saldo||0):0;
 const dalDay=(c,first,ym)=>c&&c.dal&&c.dal>first&&c.dal.slice(0,7)===ym?+c.dal.slice(8):0;
 
-let cfg=clone(BASE),movs=new Map(),cur=today().slice(0,7),edit=null,ft='u',fcat='',undo=null,view='h',summ=null,fAcc='',fTipo='',lastDay=today();
+let cfg=clone(BASE),movs=new Map(),cur=today().slice(0,7),edit=null,ft='u',fcat='',undo=null,view='h',summ=null,fAcc='',fTipo='',fCatM='',lastDay=today();
 
 // ---- memoria del telefono. La chiave non va mai cambiata: qui ci sono i dati di chi usa già l'app.
 const LS='mieiConti.v1';
@@ -643,12 +643,14 @@ function render(){
   $('#tot').textContent=eur(totc);$('#totacc').hidden=!acc;$('#totacc').innerHTML='<span>'+T('Accantonati ','Set aside ')+esc(eur(acc))+'</span><span>'+T('liberi','free')+' <b>'+esc(eur(totc-acc))+'</b></span>';
   // elenco e ricerca
   $('#tflt').innerHTML=[['',T('Tutti','All')],['u',T('Uscite','Expenses')],['e',T('Entrate','Income')],['g',T('Giroconti','Transfers')]].map(([k,n])=>'<button type="button" data-k="'+k+'" class="'+(k===fTipo?'on':'')+'" aria-pressed="'+(k===fTipo)+'">'+n+'</button>').join('');
-  const ok=m=>!fTipo||m.tipo===fTipo,q=($('#q').value||'').trim().toLowerCase();let h='';$('#sres').hidden=!q;
+  if(fCatM)$('#tflt').insertAdjacentHTML('afterbegin','<button type="button" class="on" data-nocat aria-label="'+esc(T('Togli il filtro ','Remove filter ')+fCatM)+'">'+esc(fCatM)+' ×</button>');
+  const ok=m=>(!fTipo||m.tipo===fTipo)&&(!fCatM||(m.categoria||T('Altro','Other'))===fCatM),q=($('#q').value||'').trim().toLowerCase();let h='';$('#sres').hidden=!q&&!fCatM;
+  const cnt=res=>{const tu=sum(res.filter(m=>m.tipo==='u')),te=sum(res.filter(m=>m.tipo==='e')),n=res.length;
+    $('#sres').textContent=n+(n===1?T(' movimento',' transaction'):T(' movimenti',' transactions'))+(tu?T(' · uscite ',' · expenses ')+eur(tu):'')+(te?T(' · entrate ',' · income ')+eur(te):'')};
   if(q){const res=all.filter(m=>ok(m)&&[m.nota,m.categoria,accName(m.conto),m.verso?accName(m.verso):''].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.data.localeCompare(a.data));
-    const tu=sum(res.filter(m=>m.tipo==='u')),te=sum(res.filter(m=>m.tipo==='e')),n=res.length;
-    $('#sres').textContent=n+(n===1?T(' movimento',' transaction'):T(' movimenti',' transactions'))+(tu?T(' · uscite ',' · expenses ')+eur(tu):'')+(te?T(' · entrate ',' · income ')+eur(te):'');
-    h=n?'<div class="grp">'+res.map(m=>mvBtn(m,true)).join('')+'</div>':'<div class="empty">'+T('Nessun risultato.','No results.')+'</div>'}
-  else{const L=inM.filter(ok).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));let last='';
+    cnt(res);
+    h=res.length?'<div class="grp">'+res.map(m=>mvBtn(m,true)).join('')+'</div>':'<div class="empty">'+T('Nessun risultato.','No results.')+'</div>'}
+  else{const L=inM.filter(ok).sort((a,b)=>b.data.localeCompare(a.data)||(b.ts||0)-(a.ts||0));let last='';if(fCatM)cnt(L);
     L.forEach(m=>{if(m.data!==last){if(last)h+='</div>';last=m.data;const dt=sum(L.filter(x=>x.data===last&&x.tipo==='u'&&!isAcc(x)));h+='<div class="day"><span>'+esc(fd(m.data,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+(dt?'<span>−'+esc(eur(dt))+'</span>':'')+'</div><div class="grp">'}h+=mvBtn(m)});if(last)h+='</div>';
     if(!h)h='<div class="empty">'+(inM.length?T('Nessun movimento di questo tipo a ','No transactions of this type in '):T('Nessun movimento a ','No transactions in '))+esc(mlabel(cur))+(inM.length?'.':T('. Tocca + per aggiungerne uno.','. Tap + to add one.'))+'</div>'}
   $('#list').innerHTML=h;
@@ -892,9 +894,9 @@ $('#fdel').onclick=()=>{const old=edit,r=old.ric&&(cfg.ric||[]).find(x=>x.id===o
 const openMv=e=>{const k=e.target.closest('[data-ok]');if(k){const m=movs.get(k.dataset.ok);putMov({...m,prev:false});toast(T('Confermato','Confirmed'),()=>putMov(m));return}
   const b=e.target.closest('.mv');if(b)openSheet(movs.get(b.dataset.id))};
 $('#list').onclick=$('#conf').onclick=$('#up').onclick=openMv;
-$('#cats').onclick=e=>{const b=e.target.closest('[data-cq]');if(b){fTipo='u';$('#q').value=b.dataset.cq;setView('m')}};
+$('#cats').onclick=e=>{const b=e.target.closest('[data-cq]');if(b){fTipo='u';fCatM=b.dataset.cq;$('#q').value='';setView('m')}};
 $('#q').oninput=()=>render();
-$('#tflt').onclick=e=>{const b=e.target.closest('button');if(b){fTipo=b.dataset.k;render()}};
+$('#tflt').onclick=e=>{const b=e.target.closest('button');if(b){if('nocat' in b.dataset)fCatM='';else{fTipo=b.dataset.k;if(fTipo!=='u')fCatM=''}render()}};
 $('#months').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.ym;$('#q').value='';render()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 let tt;function toast(msg,fn,ms){$('#tmsg').textContent=msg;undo=fn||null;$('#tundo').hidden=!fn;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{$('#toast').classList.remove('show');undo=null},ms||(fn?6000:2500))}
@@ -948,7 +950,7 @@ $('#set').onchange=e=>{const el=e.target;if(el.id==='imp')return;const snap=snap
   putCfg();if(lists)renderLists();toast(T('Modifica salvata','Change saved'),snap)};
 $('#wipe').onclick=()=>{$('#wipeq').hidden=false;$('#wipe').hidden=true;$('#wipeno').focus()};
 $('#wipeno').onclick=()=>{$('#wipeq').hidden=true;$('#wipe').hidden=false;$('#wipe').focus()};
-$('#wipeyes').onclick=()=>{try{for(const k of [LS,'mieiConti.backup','mieiConti.recupero'])localStorage.removeItem(k)}catch(e){}cfg=seed(LANG);movs=new Map();fAcc=fTipo='';cur=today().slice(0,7);setView('h');status();toast(T('Dati cancellati','Data deleted'))};
+$('#wipeyes').onclick=()=>{try{for(const k of [LS,'mieiConti.backup','mieiConti.recupero'])localStorage.removeItem(k)}catch(e){}cfg=seed(LANG);movs=new Map();fAcc=fTipo=fCatM='';cur=today().slice(0,7);setView('h');status();toast(T('Dati cancellati','Data deleted'))};
 
 // ---- backup
 async function give(name,data,type,ok){const f=new File([data],name,{type});
@@ -995,7 +997,7 @@ $('#imp').onchange=async e=>{const f=e.target.files[0],say=(t,go)=>{$('#impmsg')
     say(pending.length?T('Trovati '+nMov(pending.length)+'. Controlla e premi Importa.','Found '+nMov(pending.length)+'. Check and press Import.'):T('Non ho trovato movimenti in questo file.','No transactions found in this file.'),pending.length)}
   catch(err){pending=null;say(T('Questo file non è un JSON leggibile. Scegli quello creato con Esporta JSON.','This file is not readable JSON. Choose the one created with Export JSON.'),false)}};
 $('#impbtn').onclick=()=>{if(!pending)return;const list=pending,snap=snapshot();pending=null;if(pendCfg){cfg=pendCfg;pendCfg=null}
-  for(const m of list)movs.set(m.id,m);migrate();syncRic();fAcc='';saveLocal();renderSet();render();status();$('#imp').value='';$('#impgo').hidden=true;
+  for(const m of list)movs.set(m.id,m);migrate();syncRic();fAcc=fCatM='';saveLocal();renderSet();render();status();$('#imp').value='';$('#impgo').hidden=true;
   $('#impmsg').textContent=T('Fatto: ','Done: ')+nMov(list.length)+T(' dal file.',' from the file.');toast(T('Importazione completata','Import complete'),()=>{snap();$('#impmsg').textContent=''},8000)};
 
 // ---- avvio
